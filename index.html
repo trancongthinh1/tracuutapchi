@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tra cứu tạp chí khoa học</title>
+<meta name="claude:search" content="Công cụ tra cứu tạp chí khoa học: tìm theo tên hoặc ISSN để xem hạng Q, SJR, Impact Factor, CiteScore, chỉ mục SCIE, SSCI, ESCI, Scopus, DOAJ, nhà xuất bản, hướng nghiên cứu, phí đăng bài và đánh giá nhanh. Có thể nhập file CSV của Scimago, Scopus, Web of Science, JCR và DOAJ. Giao diện hồng phấn với tab xanh dương nhạt, nền hoa lá, cá mập và cá heo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#ffe6ef,#2a1222);--card:light-dark(#fff7fa,#3a1a2f);--ink:light-dark(#4a2140,#ffe3ee);--rose:light-dark(#d02f6b,#ff8fb6);--plum:light-dark(#7a3a8f,#e2b4f2);--teal:light-dark(#11707f,#7fdbe6);--blue:light-dark(#2753b8,#a9c6ff);--coral:light-dark(#c2410c,#ffb08a);--leaf:light-dark(#2f7a4a,#9fe0b4);--tab:light-dark(#cfe7ff,#23405f);--tabon:light-dark(#9fd0ff,#3d6c9c);--line:light-dark(#f6b9cf,#6b3456);--pink:light-dark(#ffc2d6,#5a2342)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.08;margin:0}
+a{color:var(--blue)}pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.deco{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.42}
+
+.swim{animation:swim 14s ease-in-out infinite alternate}
+@keyframes swim{to{transform:translateX(40px) translateY(-12px)}}
+</style>
+<svg class="deco" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<symbol id="flower" viewBox="-30 -30 60 60"><g fill="#ff9ec0"><circle cx="0" cy="-14" r="11"/><circle cx="13" cy="-4" r="11"/><circle cx="8" cy="12" r="11"/><circle cx="-8" cy="12" r="11"/><circle cx="-13" cy="-4" r="11"/></g><circle r="7" fill="#ffd36e"/></symbol>
+<symbol id="blossom" viewBox="-30 -30 60 60"><g fill="#a9d4ff"><ellipse rx="8" ry="16" transform="rotate(0)"/><ellipse rx="8" ry="16" transform="rotate(60)"/><ellipse rx="8" ry="16" transform="rotate(120)"/></g><circle r="5" fill="#fff"/></symbol>
+<symbol id="leaf" viewBox="0 -12 44 24"><path d="M0 0C10-12 32-12 44 0C32 12 10 12 0 0Z" fill="#8fd1a3"/><path d="M2 0H40" stroke="#4e9e6a" stroke-width="1.5"/></symbol>
+<symbol id="branch" viewBox="0 0 220 120"><path d="M5 110C60 80 120 70 215 10" fill="none" stroke="#7bbf8e" stroke-width="4" stroke-linecap="round"/><use href="#leaf" x="40" y="70" width="44" height="24" transform="rotate(-40 60 80)"/><use href="#leaf" x="70" y="80" width="44" height="24" transform="rotate(20 90 90)"/><use href="#leaf" x="110" y="45" width="44" height="24" transform="rotate(-50 130 55)"/><use href="#leaf" x="140" y="55" width="44" height="24" transform="rotate(15 160 65)"/><use href="#flower" x="190" y="-5" width="34" height="34"/></symbol>
+<symbol id="dolphin" viewBox="0 0 160 80"><path d="M8 46C30 22 72 14 106 22C120 25 132 30 140 38L156 32L146 46C130 56 98 60 70 56L60 72L52 56C36 54 18 52 8 46Z" fill="#7fb8f0"/><path d="M78 18L90 2L98 22Z" fill="#7fb8f0"/><path d="M14 46C40 50 90 54 140 44" fill="none" stroke="#cfe6ff" stroke-width="5" stroke-linecap="round"/><circle cx="122" cy="33" r="3" fill="#24406b"/></symbol>
+<symbol id="shark" viewBox="0 0 180 80"><path d="M2 44C40 30 90 28 132 36L156 16L150 42L160 66L134 50C100 58 50 58 2 44Z" fill="#9bb3c9"/><path d="M62 32L78 4L92 32Z" fill="#9bb3c9"/><path d="M58 50L66 70L80 52Z" fill="#9bb3c9"/><path d="M8 45C50 52 100 52 132 46" fill="none" stroke="#e8f0f7" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="40" r="3" fill="#2b3a4a"/><path d="M14 47L30 49" stroke="#2b3a4a" stroke-width="2"/></symbol>
+<symbol id="bubble" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#a9d4ff" stroke-width="2"/></symbol>
+</defs>
+<use href="#branch" x="-20" y="10" width="260" height="140"/>
+<use href="#branch" x="960" y="760" width="280" height="150" transform="rotate(180 1100 835)"/>
+<use href="#flower" x="300" y="40" width="46" height="46"/><use href="#blossom" x="1080" y="70" width="52" height="52"/>
+<use href="#flower" x="1120" y="420" width="38" height="38"/><use href="#blossom" x="40" y="560" width="44" height="44"/>
+<use href="#flower" x="560" y="840" width="40" height="40"/><use href="#leaf" x="780" y="30" width="60" height="32"/>
+<use href="#leaf" x="20" y="380" width="56" height="30" transform="rotate(40 48 395)"/>
+<g class="swim"><use href="#dolphin" x="820" y="150" width="240" height="120"/><use href="#bubble" x="1060" y="140" width="16" height="16"/><use href="#bubble" x="1080" y="115" width="10" height="10"/></g>
+<g class="swim" style="animation-duration:19s"><use href="#shark" x="80" y="680" width="270" height="120"/></g>
+<use href="#dolphin" x="660" y="560" width="150" height="75" transform="scale(-1 1) translate(-1470 0)"/>
+<use href="#bubble" x="400" y="620" width="14" height="14"/><use href="#bubble" x="420" y="596" width="9" height="9"/>
+</svg>
+
+<style>
+header{padding:28px 0 8px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,5.5vw,52px);color:var(--rose)}
+h1 span{color:var(--plum)}
+.by{margin:2px 0 0;font-size:19px;color:var(--blue);font-family:"Baloo 2",sans-serif}
+.sub{margin:6px 0 0;color:var(--teal);font-weight:500}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:0;background:var(--tab);color:var(--blue);padding:10px 16px;border-radius:14px 14px 4px 4px;font-weight:700;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--tabon);color:light-dark(#123a7a,#fff)}
+</style>
+<header class="wrap">
+ <div class="top">
+  <div><h1>Tra cứu <span>tạp chí khoa học</span></h1>
+  <p class="by"><i>dragonthinh</i></p>
+  <p class="sub">Hạng Q · IF · CiteScore · SCIE/Scopus/Scimago · nhà xuất bản · phí đăng · đánh giá nhanh</p></div>
+  <nav class="tabs" id="mainTabs" role="tablist">
+   <button role="tab" data-v="search" aria-selected="true">🔎 Tra cứu</button>
+   <button role="tab" data-v="import" aria-selected="false">📥 Nạp dữ liệu</button>
+   <button role="tab" data-v="guide" aria-selected="false">📘 Hướng dẫn</button>
+  </nav>
+ </div>
+</header>
+
+<style>
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;margin:14px 0 22px;box-shadow:0 8px 28px light-dark(#f7a8c533,#0006)}
+.sbar{display:flex;gap:10px;flex-wrap:wrap}
+.sbar input{flex:1 1 280px;font-size:18px;padding:14px 18px;border-radius:999px;border:2px solid var(--pink);background:light-dark(#fff,#24101d);min-height:52px}
+.btn{border:0;border-radius:999px;padding:12px 20px;min-height:44px;font-weight:700;background:var(--rose);color:#fff;cursor:pointer}
+.btn.soft{background:var(--tab);color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{border:2px solid var(--tab);background:transparent;color:var(--blue);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:36px;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--tab)}
+.status{font-size:14px;color:var(--plum);margin:10px 0 0}
+.layout{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.list{display:flex;flex-direction:column;gap:8px;max-height:78vh;overflow:auto;padding-right:4px}
+.item{text-align:left;border:2px solid transparent;background:light-dark(#fff,#2c1324);border-radius:16px;padding:12px 14px;cursor:pointer}
+.item:hover,.item[aria-current=true]{border-color:var(--rose)}
+.item b{display:block;color:var(--ink);font-size:15px;line-height:1.3}
+.item small{color:var(--teal)}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.bd{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--tab);color:var(--blue)}
+.bd.q1{background:#2f9e5b;color:#fff}.bd.q2{background:#7ac04f;color:#16300a}.bd.q3{background:#f2c14e;color:#3d2a00}.bd.q4{background:#ef7d57;color:#fff}
+.bd.pk{background:var(--pink);color:var(--rose)}.bd.no{background:light-dark(#eee,#444);color:light-dark(#777,#bbb)}
+.empty{color:var(--plum);padding:20px;text-align:center}
+</style>
+<main class="wrap">
+<section id="v-search">
+ <div class="panel">
+  <form class="sbar" id="sf">
+   <input id="q" type="search" placeholder="Nhập tên tạp chí hoặc ISSN, ví dụ: Marine Pollution Bulletin / 0025-326X" autocomplete="off" aria-label="Tên tạp chí hoặc ISSN">
+   <button class="btn" type="submit">Tra cứu</button>
+  </form>
+  <div class="chips" id="filters"></div>
+  <p class="status" id="stat"></p>
+ </div>
+ <div class="layout">
+  <div class="list" id="list" aria-label="Kết quả"></div>
+  <div id="detail"></div>
+ </div>
+</section>
+
+<style>
+.dhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:start;justify-content:space-between}
+.dhead h2{font-size:clamp(26px,3.6vw,38px);color:var(--rose)}
+.meta{color:var(--teal);font-weight:500;margin-top:4px}
+.score{background:var(--pink);border-radius:20px;padding:10px 16px;text-align:center;color:var(--rose)}
+.score b{font:800 34px/1 "Baloo 2",sans-serif;display:block}
+.dtabs{margin:16px 0 0;border-bottom:3px solid var(--tabon)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:light-dark(#fff,#2c1324);border-radius:16px;padding:12px 14px;border:2px solid var(--line)}
+.kpi span{display:block;font-size:13px;color:var(--plum);font-weight:600}
+.kpi b{font:800 28px/1.1 "Baloo 2",sans-serif;color:var(--blue)}
+.kpi small{display:block;color:var(--teal);font-size:13px}
+.kpi.na b{color:light-dark(#b9a0ad,#8a6a7c)}
+.sec{margin-top:16px}.sec h3{font-size:22px;color:var(--plum);margin-bottom:6px}
+.rows{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 14px}
+.rows dt{color:var(--teal);font-weight:700}.rows dd{margin:0}
+@media(max-width:520px){.rows{grid-template-columns:minmax(0,1fr)}.rows dd{margin-bottom:6px}}
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.ix{border-radius:16px;padding:12px;border:2px solid var(--line);background:light-dark(#fff,#2c1324)}
+.ix b{font:800 20px "Baloo 2",sans-serif;color:var(--ink)}
+.ix .st{font-weight:700;display:block}
+.yes{color:var(--leaf)}.nope{color:var(--coral)}.unk{color:var(--plum)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{background:var(--tab);color:var(--blue);padding:8px 14px;border-radius:999px;font-weight:600;text-decoration:none;font-size:14px}
+ol.steps{padding-left:1.3em}ol.steps li{margin:4px 0}ol.steps li::marker{color:var(--rose);font-weight:800}
+.flag{padding:10px 14px;border-radius:14px;margin:6px 0}
+.flag.good{background:light-dark(#e3f6e9,#1d3a28);color:var(--leaf)}
+.flag.warn{background:light-dark(#fff0e2,#43281a);color:var(--coral)}
+.flag.info{background:var(--tab);color:var(--blue)}
+.bar{height:14px;border-radius:999px;background:light-dark(#fde0ea,#4a2238);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8fb6,#d02f6b)}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+textarea{width:100%;min-height:140px;border-radius:16px;border:2px solid var(--pink);padding:12px;background:light-dark(#fff,#24101d);font-size:16px}
+.note{font-size:13px;color:var(--plum)}
+</style>
+
+<section id="v-import" hidden>
+ <div class="panel">
+  <h2 style="color:var(--rose);font-size:30px">Nạp dữ liệu để tra mọi tạp chí</h2>
+  <p>Trang có sẵn một bộ mẫu nhỏ. Để tra <b style="color:var(--blue)">mọi tạp chí</b>, hãy tải các file danh mục chính thức (miễn phí hoặc qua tài khoản trường) rồi kéo thả vào đây. Trang tự nhận loại file, ghép theo ISSN và nhớ dữ liệu trên trình duyệt này.</p>
+  <div class="sec">
+   <label for="coll" style="color:var(--teal);font-weight:700">Nếu là danh sách Web of Science (MJL), file này thuộc danh mục:</label><br>
+   <select id="coll" style="margin-top:6px;padding:10px 14px;border-radius:12px;border:2px solid var(--tab);min-height:44px;background:light-dark(#fff,#24101d)">
+    <option>SCIE</option><option>SSCI</option><option>AHCI</option><option>ESCI</option>
+   </select>
+  </div>
+  <div class="sec">
+   <label class="btn" style="display:inline-block">Chọn file CSV / TXT<input id="file" type="file" accept=".csv,.txt,.tsv" multiple hidden></label>
+   <p class="note" id="imp"></p>
+  </div>
+  <div class="sec"><h3>Dữ liệu đã nạp</h3><div id="loaded"></div></div>
+ </div>
+</section>
+
+<section id="v-guide" hidden>
+ <div class="panel">
+  <h2 style="color:var(--rose);font-size:30px">Lấy dữ liệu ở đâu?</h2>
+  <div class="sec"><dl class="rows">
+   <dt>Scimago (Q, SJR, H, NXB, chuyên ngành)</dt><dd>Vào <a href="https://www.scimagojr.com/journalrank.php">scimagojr.com/journalrank.php</a> → nút <i>Download data</i> (miễn phí). Tạp chí có trong Scimago nghĩa là đang được Scopus chỉ mục.</dd>
+   <dt>Scopus (CiteScore, còn/ngừng chỉ mục)</dt><dd>Tải <i>Scopus Source List</i> tại <a href="https://www.elsevier.com/products/scopus/content/content-policy-and-selection">elsevier.com – Scopus content</a> (file Excel), mở bằng Excel rồi <i>Save As → CSV</i>.</dd>
+   <dt>Web of Science (SCIE, SSCI, AHCI, ESCI)</dt><dd>Đăng nhập miễn phí <a href="https://mjl.clarivate.com/collection-list-downloads">Master Journal List – Downloads</a>, tải từng danh mục, chọn đúng danh mục ở tab Nạp dữ liệu rồi nạp.</dd>
+   <dt>JCR (Impact Factor, Q theo JCR)</dt><dd>Cần tài khoản trường/viện tại <a href="https://jcr.clarivate.com">jcr.clarivate.com</a> → lọc → <i>Export CSV</i>. IF là dữ liệu bản quyền của Clarivate nên không thể có sẵn trên trang.</dd>
+   <dt>DOAJ (phí APC, link ban biên tập, hướng dẫn tác giả, thời gian xử lý)</dt><dd>Tải CSV tại <a href="https://doaj.org/docs/public-data-dump/">doaj.org – public data</a> (chỉ gồm tạp chí truy cập mở).</dd>
+   <dt>OpenAlex (trực tuyến)</dt><dd>Khi tải trang này về máy và mở bằng trình duyệt thường, trang tự hỏi OpenAlex để bổ sung APC, chỉ số trích dẫn 2 năm, chủ đề và trang chủ cho mọi tạp chí.</dd>
+  </dl></div>
+  <div class="sec"><h3>Cách đọc nhanh</h3>
+   <p><b style="color:var(--leaf)">Q1–Q4</b>: tứ phân vị trong chuyên ngành (Q1 = top 25%). Scimago và JCR xếp Q riêng, có thể khác nhau. <b style="color:var(--blue)">IF</b> (Clarivate) và <b style="color:var(--blue)">CiteScore</b> (Scopus) đều là số trích dẫn trung bình mỗi bài, khác cửa sổ thời gian. <b style="color:var(--coral)">Điểm đánh giá nhanh</b> chỉ là gợi ý từ dữ liệu đã nạp, không thay cho việc kiểm tra trực tiếp.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<style>footer{padding:10px 0 40px;font-size:13px;color:var(--plum)}</style>
+<footer class="wrap">Dữ liệu chính: OpenAlex (59.219 tạp chí đang hoạt động, H-index ≥ 10, cập nhật 20/12/2026) — nhà xuất bản, H-index, trích dẫn 2 năm, phí APC, DOAJ, chủ đề. Hạng Q mẫu: Scimago Journal Rank 2025 (dữ liệu Scopus đến 3/2026), trích top 20 hai chuyên ngành Oceanography và Aquatic Science; nhà xuất bản và ISSN của bộ mẫu được bổ sung để minh hoạ. Luôn kiểm tra lại trên trang chính thức trước khi nộp bài.</footer>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normI=s=>{s=String(s||'').toUpperCase().replace(/[^0-9X]/g,'');return s.length===8?s:null};
+const fmtI=i=>i.slice(0,4)+'-'+i.slice(4);
+const normT=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/^the /,'').trim();
+const num=v=>{if(v==null)return null;v=String(v).trim();if(!v||v==='-'||/n\/?a/i.test(v))return null;if(v.includes(',')&&!v.includes('.'))v=v.replace(',','.');else v=v.replace(/,/g,'');const n=parseFloat(v);return isNaN(n)?null:n};
+const caps=s=>s&&s===s.toUpperCase()&&/[A-Z]/.test(s);
+const FAM=['elsevier','springer','wiley','taylor','mdpi','frontiers','sage','oxford','cambridge','ieee','american chemical','royal society of chemistry','iop','de gruyter','hindawi','plos','emerald','brill','copernicus','nature','inderscience','iwa','bentham','acs','aip','asce','informa','pergamon','academic press','cell press','bmc','peerj','keai'];
+const pubKey=p=>{p=normT(p);if(!p)return'';if(/pergamon|academic press|cell press|keai/.test(p))return'elsevier';if(/nature|bmc/.test(p))return'springer';if(/informa|routledge/.test(p))return'taylor';for(const f of FAM)if(p.includes(f))return f;return p.replace(/\b(ltd|inc|gmbh|bv|b v|ag|limited|co|publishing|publishers|publications|press|llc|sa|srl)\b/g,'').trim()};
+
+let J=[],byI=new Map(),byT=new Map();
+const loaded={scimago:false,scopus:false,doaj:false,jcr:false,wos:new Set()};
+function upsert(issns,title){let j=null;for(const i of issns){if(byI.get(i)){j=byI.get(i);break}}const t=normT(title);if(!j&&t&&!issns.length)j=byT.get(t);if(!j&&t&&byT.get(t)&&!byT.get(t).issns.size)j=byT.get(t);
+ if(!j){j={title:title||'',issns:new Set(),wos:new Set(),src:new Set(),id:J.length};J.push(j)}
+ if(title&&(!j.title||(caps(j.title)&&!caps(title))))j.title=title;
+ for(const i of issns){j.issns.add(i);byI.set(i,j)}if(t&&!byT.has(t))byT.set(t,j);return j}
+
+/* ---------- Dữ liệu mẫu: Scimago SJR 2025 ---------- */
+const O='Oceanography (Q1)',A='Aquatic Science (Q1)',EO='Earth and Planetary Sciences',EA='Agricultural and Biological Sciences';
+const SAMPLE=[
+['Annual Review of Marine Science',6.925,141,26,22.02,'O','Annual Reviews','1941-1405'],
+['NPJ Biodiversity',2.696,19,40,8.75,'O','Springer Nature',''],
+['Wiley Interdisciplinary Reviews: Water',2.504,90,57,10.37,'OA','Wiley',''],
+['Limnology and Oceanography Letters',2.089,51,89,4.89,'OA','Wiley',''],
+['NPJ Ocean Sustainability',2.077,18,70,6.80,'OA','Springer Nature',''],
+['Fish and Fisheries',1.808,149,78,6.74,'OA','Wiley','1467-2960'],
+['Limnology and Oceanography',1.527,236,315,3.95,'OA','Wiley','0024-3590'],
+['Elementa',1.489,68,42,4.07,'O','University of California Press',''],
+['Global and Planetary Change',1.484,179,393,4.84,'O','Elsevier','0921-8181'],
+['Marine Pollution Bulletin',1.465,264,1153,5.48,'OA','Elsevier','0025-326X'],
+['Ocean-Land-Atmosphere Research',1.414,13,33,4.55,'O','AAAS',''],
+['Journal of Geophysical Research: Oceans',1.376,224,530,3.25,'O','Wiley','2169-9275'],
+['Journal of Physical Oceanography',1.376,180,139,2.84,'O','American Meteorological Society','0022-3670'],
+['Paleoceanography and Paleoclimatology',1.363,154,139,2.86,'O','Wiley',''],
+['Ocean Science',1.333,80,165,3.81,'O','Copernicus','1812-0784'],
+['Ocean and Coastal Management',1.332,124,349,6.50,'OA','Elsevier','0964-5691'],
+['Water Security',1.321,33,5,5.93,'O','Elsevier',''],
+['ICES Journal of Marine Science',1.072,151,320,3.93,'O','Oxford University Press','1054-3139'],
+['Marine and Petroleum Geology',1.067,175,345,4.05,'O','Elsevier','0264-8172'],
+['Marine Life Science and Technology',1.039,33,76,5.57,'O','Springer',''],
+['Reviews in Aquaculture',2.849,122,139,16.75,'A','Wiley','1753-5123'],
+['Droplet',2.144,21,37,8.94,'A','Wiley',''],
+['Reviews in Fish Biology and Fisheries',1.521,122,105,5.13,'A','Springer','0960-3166'],
+['Reviews in Fisheries Science and Aquaculture',1.490,96,42,7.87,'A','Taylor & Francis',''],
+['Journal of Geophysical Research: Biogeosciences',1.479,97,316,3.72,'A','Wiley',''],
+['Harmful Algae',1.335,125,169,4.46,'A','Elsevier','1568-9883'],
+['Aquatic Toxicology',1.297,179,349,5.15,'A','Elsevier','0166-445X'],
+['Progress in Oceanography',1.281,166,140,4.03,'A','Elsevier','0079-6611'],
+['Marine Policy',1.279,140,358,4.81,'A','Elsevier','0308-597X'],
+['Information Processing in Agriculture',1.240,69,56,9.68,'A','Elsevier',''],
+['HydroResearch',1.205,30,32,6.64,'A','',''],
+['Water Biology and Security',1.126,19,132,4.51,'A','',''],
+['Comparative Biochemistry and Physiology Part - C: Toxicology and Pharmacology',1.110,132,220,5.30,'A','Elsevier','']];
+let BASE=null;
+function loadBase(){if(!BASE)return;const D=BASE.dict;for(const r of BASE.rows){const[t,is,p,c,h,m2,apc,fl,home,sub,fld,tp,works,ab]=r;const j=upsert(is?is.split(',').map(normI).filter(Boolean):[],t);
+ j.publisher=D.p[p]||j.publisher;j.country=D.c[c]||j.country;j.sub=D.s[sub];j.field=D.f[fld];j.abbr=ab;j.src.add('OpenAlex');
+ j.oa={h,m2,apc,doaj:!!(fl&2),oa:!!(fl&1),hijacked:!!(fl&8),home,works,topics:[D.s[sub],...(tp?tp.split(';'):[])].filter(Boolean),pub:D.p[p]}}}
+async function fetchBase(){const st=$('#stat');try{const r=await fetch('journals.json');if(!r.ok)throw 0;const rd=r.body.getReader();const ch=[];let got=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;st.textContent='Đang tải dữ liệu tạp chí… '+(got/1048576).toFixed(1)+' MB'}
+ const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}BASE=JSON.parse(new TextDecoder().decode(b));return true}catch{return false}}
+function loadSample(){for(const[t,sjr,h,docs,cpd,c,p,i]of SAMPLE){const j=upsert(i?[normI(i)]:[],t);j.src.add('mẫu');j.sc={sjr,q:'Q1',h,cpd,docs,cats:[c.includes('O')&&O,c.includes('A')&&A].filter(Boolean).join('; '),areas:[c.includes('O')&&EO,c.includes('A')&&EA].filter(Boolean).join('; '),year:'SJR 2025'};if(p)j.publisher=j.publisher||p;j.scopusIn=true}}
+
+/* ---------- CSV ---------- */
+function parseCSV(text){text=text.replace(/^\uFEFF/,'');const nl=text.indexOf('\n'),first=text.slice(0,nl<0?text.length:nl);const d=[';','\t',','].map(c=>[c,first.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
+ const rows=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===d){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
+function ingest(text,coll){
+ const rows=parseCSV(text);const hi=rows.slice(0,8).findIndex(r=>r.some(c=>/title|journal name|source/i.test(c)));if(hi<0)throw Error('không thấy dòng tiêu đề cột (Title / Journal name)');
+ const H=rows[hi].map(h=>h.trim().toLowerCase());
+ const c=(...ps)=>H.findIndex(h=>ps.some(p=>p instanceof RegExp?p.test(h):h===p));
+ const kind=H.includes('sjr best quartile')?'scimago':H.some(h=>h.includes('journal issn (print'))?'doaj':H.some(h=>/citescore|active or inactive/.test(h))?'scopus':H.some(h=>/\bjif\b|impact factor/.test(h))?'jcr':'wos';
+ const iT=c('title','journal title','source title','journal name','full journal title',/^title/,/journal title/,/source title/);
+ const iI=H.map((h,k)=>/issn/.test(h)&&!/linking/.test(h)?k:-1).filter(k=>k>=0);
+ const g=(r,k)=>k>=0?String(r[k]??'').trim():'';
+ const K={pub:c('publisher','publisher name',/^publisher$/),country:c('country',/country of publisher/),cats:c('categories','web of science categories','subjects','category',/subject area/),areas:c('areas'),cov:c('coverage'),
+  sjr:c('sjr'),q:c('sjr best quartile'),h:c('h index'),cpd:c(/cites \/ doc/),docs:c(/^total docs\. \(\d/),
+  status:c('active or inactive',/active or inactive/),cs:H.findIndex(h=>/citescore/.test(h)&&!/percentile|rank|highest/.test(h)),disc:c(/discontinued/),
+  jif:H.findIndex(h=>/(\bjif\b|impact factor)/.test(h)&&!/quartile|percentile|without|5|five|rank/.test(h)),jq:c(/quartile/),ed:c('edition',/^index/,/collection/),
+  apc:c('apc'),apcA:c('apc amount'),url:c('journal url'),board:c(/editorial board/),instr:c(/instructions for authors/),review:c('review process'),weeks:c(/average number of weeks/),kw:c('keywords')};
+ let n=0;
+ for(const r of rows.slice(hi+1)){const title=g(r,iT);const issns=[...new Set(iI.flatMap(k=>g(r,k).split(/[,;\s]+/)).map(normI).filter(Boolean))];if(!title&&!issns.length)continue;
+  const j=upsert(issns,title);n++;const pub=g(r,K.pub);if(pub&&(!j.publisher||j.src.has('mẫu')))j.publisher=pub;if(g(r,K.country))j.country=g(r,K.country);
+  if(kind==='scimago'){j.src.add('Scimago');j.scopusIn=true;j.sc={sjr:num(g(r,K.sjr)),q:g(r,K.q).toUpperCase().replace('-',''),h:num(g(r,K.h)),cpd:num(g(r,K.cpd)),docs:num(g(r,K.docs)),cats:g(r,K.cats),areas:g(r,K.areas),cov:g(r,K.cov),year:'Scimago'}}
+  else if(kind==='scopus'){j.src.add('Scopus');const st=g(r,K.status);j.scopus={status:st,cs:num(g(r,K.cs)),disc:g(r,K.disc),cats:g(r,K.cats)};j.scopusIn=!/inactive|discontinued/i.test(st)&&!g(r,K.disc);if(!j.scopusIn)j.scopusOff=true}
+  else if(kind==='jcr'){j.src.add('JCR');const ed=g(r,K.ed).toUpperCase();const col=(ed.match(/SCIE|SSCI|AHCI|ESCI/)||[coll])[0];j.wos.add(col);const prev=j.jcr;const jif=num(g(r,K.jif)),q=g(r,K.jq).toUpperCase();j.jcr={jif:jif??prev?.jif,q:[prev?.q,q].filter(Boolean).sort()[0],cats:[prev?.cats,g(r,K.cats)].filter(Boolean).join('; ')}}
+  else if(kind==='doaj'){j.src.add('DOAJ');j.doaj={apc:g(r,K.apc),amt:g(r,K.apcA),url:g(r,K.url),board:g(r,K.board),instr:g(r,K.instr),review:g(r,K.review),weeks:g(r,K.weeks),subj:g(r,K.cats),kw:g(r,K.kw)}}
+  else{j.src.add('WoS');j.wos.add(coll);if(g(r,K.cats))j.wosCats=g(r,K.cats)}}
+ if(kind==='wos'||kind==='jcr')loaded.wos.add(coll);if(kind!=='wos')loaded[kind]=true;
+ return{kind,n}}
+
+/* ---------- Lưu trên trình duyệt ---------- */
+let db=null;
+function idb(){return new Promise(res=>{try{const r=indexedDB.open('tracuu-tapchi',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'name'});r.onsuccess=()=>res(db=r.result);r.onerror=()=>res(null)}catch{res(null)}})}
+const tx=(m,fn)=>new Promise(res=>{try{const s=db.transaction('files',m).objectStore('files');const q=fn(s);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch{res(null)}});
+let files=[];
+const KN={scimago:'Scimago',scopus:'Scopus Source List',jcr:'JCR (Impact Factor)',doaj:'DOAJ',wos:'Web of Science'};
+function rebuild(){J=[];byI=new Map();byT=new Map();loaded.scimago=loaded.scopus=loaded.doaj=loaded.jcr=false;loaded.wos=new Set();loadBase();loadSample();for(const f of files){try{f.info=ingest(f.text,f.coll)}catch(e){f.info={kind:'lỗi',n:0,err:e.message}}}TOP=J.slice().sort((a,b)=>sjrOf(b)-sjrOf(a)||(b.oa?.h??0)-(a.oa?.h??0));showLoaded();setStat()}
+let TOP=[];
+function showLoaded(){$('#loaded').innerHTML=files.length?files.map((f,k)=>`<div class="flag info" style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap"><span><b>${esc(f.name)}</b> — ${esc(KN[f.info?.kind]||f.info?.kind)}${f.info?.kind==='wos'||f.info?.kind==='jcr'?' ('+esc(f.coll)+')':''} · ${(f.info?.n||0).toLocaleString('vi')} tạp chí${f.info?.err?' · '+esc(f.info.err):''}</span><button class="chip" data-del="${k}">Xoá</button></div>`).join(''):'<p class="note">Chưa nạp file nào — đang dùng bộ mẫu '+SAMPLE.length+' tạp chí.</p>'}
+$('#loaded').addEventListener('click',async e=>{const k=e.target.dataset.del;if(k==null)return;const f=files.splice(+k,1)[0];if(db)await tx('readwrite',s=>s.delete(f.name));rebuild();run()});
+$('#file').addEventListener('change',async e=>{const fs=[...e.target.files];$('#imp').textContent='Đang đọc…';for(const fl of fs){const text=await fl.text();const rec={name:fl.name,coll:$('#coll').value,text};files=files.filter(x=>x.name!==rec.name);files.push(rec);if(db)await tx('readwrite',s=>s.put(rec))}rebuild();$('#imp').textContent='Đã nạp: '+fs.map(f=>f.name).join(', ')+'. Tổng số tạp chí: '+J.length.toLocaleString('vi')+'.';e.target.value='';run()});
+
+/* ---------- Đánh giá nhanh ---------- */
+const bestQ=j=>[j.sc?.q,j.jcr?.q,j.ai?.jcr_quartile,j.ai?.sjr_quartile].filter(x=>/^Q[1-4]$/.test(x||'')).sort()[0]||null;
+function idxState(j){const w=[...j.wos],a=j.ai||{};let core=w.filter(x=>/SCIE|SSCI|AHCI/.test(x)),esci=w.includes('ESCI'),viaAI=false;
+ if(!core.length&&!loaded.wos.size){const c=['SCIE','SSCI','AHCI'].filter(x=>a[x.toLowerCase()]===true);if(c.length){core=c;viaAI=true}}
+ if(!esci&&!loaded.wos.size&&a.esci===true){esci=true;viaAI=true}
+ let scopus=j.scopusOff?'off':j.scopusIn?'yes':(loaded.scimago||loaded.scopus)?'no':'unk';
+ if(scopus==='unk'||scopus==='no'){if(a.scopus_discontinued===true)scopus='off';else if(a.scopus===true||j.oa?.scopus)scopus='yes'}
+ const doaj=j.doaj||j.oa?.doaj||a.doaj===true?'yes':loaded.doaj||a.doaj===false||j.oa?'no':'unk';
+ return{core,esci,viaAI,wosKnown:loaded.wos.size>0||!!j.ai,scopus,doaj}}
+function evaluate(j){const s=idxState(j),q=bestQ(j),f=[];let p=0;
+ const via=s.viaAI?' (theo Claude tra web)':'';
+ if(s.core.length){p+=35;f.push(['good','Thuộc '+s.core.join(', ')+' — danh mục lõi Web of Science'+via+'.'])}else if(s.esci){p+=18;f.push(['info','Thuộc ESCI (Web of Science), không thuộc SCIE/SSCI'+via+'.'])}else if(loaded.wos.size)f.push(['warn','Không thấy trong các danh mục WoS đã nạp ('+[...loaded.wos].join(', ')+').']);else if(j.ai&&j.ai.scie===false)f.push(['warn','Claude tra web: không thấy thuộc SCIE/SSCI.']);else f.push(['info','Chưa kiểm tra SCIE/SSCI — bấm “🤖 Claude tra web” hoặc link Master Journal List.']);
+ if(j.ai?.hijack_warning===true||j.oa?.hijacked)f.push(['warn','Có cảnh báo tạp chí bị giả mạo (hijacked) — chỉ nộp qua trang chủ chính thức.']);
+ (j.ai?.warnings_vi||[]).slice(0,4).forEach(w=>f.push(['warn','Claude: '+w]));
+ if(s.scopus==='yes'){p+=20;f.push(['good','Đang được Scopus chỉ mục.'])}else if(s.scopus==='off'){p-=30;f.push(['warn','Scopus đã NGỪNG chỉ mục (discontinued/inactive) — bài mới có thể không được tính.'])}else if(s.scopus==='no')f.push(['warn','Không thấy trong Scopus/Scimago đã nạp.']);
+ const qp={Q1:25,Q2:17,Q3:9,Q4:4};if(q){p+=qp[q];f.push([q<='Q2'?'good':'info','Hạng cao nhất: '+q+'.'])}
+ const h=j.sc?.h??j.oa?.h;if(h!=null){p+=h>=100?10:h>=40?6:h>=15?3:0}
+ if(s.doaj==='yes'){p+=5;f.push(['good','Có trong DOAJ (truy cập mở được thẩm định).'])}
+ const apc=apcUSD(j);if(apc!=null&&apc>2500&&(!q||q>='Q3'))f.push(['warn','Phí đăng cao ('+apc.toLocaleString('vi')+' USD) so với thứ hạng — cân nhắc kỹ.']);
+ if(j.sc?.docs>3000)f.push(['info','Số bài/năm rất lớn ('+j.sc.docs.toLocaleString('vi')+') — kiểm tra chất lượng phản biện.']);
+ const srcN=['sc','jcr','scopus','doaj','oa','ai'].filter(k=>j[k]).length+(j.wos.size?1:0);
+ p=Math.max(0,Math.min(100,p));
+ const v=srcN<2&&p<35?['Thiếu dữ liệu','unk']:p>=75?['Rất uy tín','yes']:p>=55?['Tốt','yes']:p>=35?['Khá — cân nhắc','unk']:['Cần thận trọng','nope'];
+ return{p,v,f,q,srcN}}
+function apcUSD(j){if(j.oa?.apc!=null)return j.oa.apc;if(j.apc!=null)return j.apc;const a=j.doaj?.amt;if(!a)return null;const m=a.match(/([\d.,]+)\s*USD/i);return m?num(m[1]):null}
+
+/* ---------- Tìm kiếm & danh sách ---------- */
+const F=[['Q1','q'],['Q2','q'],['Q3','q'],['Q4','q'],['SCIE/SSCI','w'],['Scopus','s'],['DOAJ','d']];let act=new Set(),cur=null,tab='tq',results=[];
+$('#filters').innerHTML=F.map(([l])=>`<button class="chip" type="button" aria-pressed="false" data-f="${l}">${l}</button>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const k=b.dataset.f;act.has(k)?act.delete(k):act.add(k);b.setAttribute('aria-pressed',act.has(k));run()});
+function pass(j){const qs=[...act].filter(x=>/^Q/.test(x));if(qs.length&&!qs.includes(bestQ(j)))return false;const s=idxState(j);if(act.has('SCIE/SSCI')&&!s.core.length)return false;if(act.has('Scopus')&&s.scopus!=='yes')return false;if(act.has('DOAJ')&&s.doaj!=='yes')return false;return true}
+const sjrOf=j=>j.sc?.sjr??-1;
+function search(q){q=q.trim();if(!q)return TOP.length?TOP:J.slice();const i=normI(q);if(i&&/^[\d\s-]+x?$/i.test(q))return byI.get(i)?[byI.get(i)]:[];const ws=normT(q).split(' ').filter(Boolean);return J.filter(j=>{if(j.ntS!==j.title){j.ntS=j.title;j.nt=normT(j.title)+' '+normT(j.abbr||'')}const t=j.nt;return ws.every(w=>t.includes(w))}).sort((a,b)=>(normT(a.title)===normT(q)?-1:0)-(normT(b.title)===normT(q)?-1:0)||(normT(b.title).startsWith(normT(q))-normT(a.title).startsWith(normT(q)))||sjrOf(b)-sjrOf(a))}
+function badges(j){const s=idxState(j),q=bestQ(j),b=[];if(q)b.push(`<span class="bd ${q.toLowerCase()}">${q}</span>`);s.core.forEach(x=>b.push(`<span class="bd pk">${x}</span>`));if(s.esci)b.push('<span class="bd pk">ESCI</span>');if(s.scopus==='yes')b.push('<span class="bd">Scopus</span>');if(s.scopus==='off')b.push('<span class="bd q4">Scopus ngừng</span>');if(s.doaj==='yes')b.push('<span class="bd">DOAJ</span>');return b.join('')}
+function run(){const q=$('#q').value;results=search(q).filter(pass);const shown=results.slice(0,200);
+ $('#list').innerHTML=shown.length?shown.map(j=>`<button class="item" data-id="${j.id}" ${cur===j?'aria-current="true"':''}><b>${esc(j.title)}</b><small>${esc(j.publisher||'—')}${j.issns.size?' · '+[...j.issns].map(fmtI).join(', '):''}</small><div class="badges">${badges(j)}</div></button>`).join('')+(results.length>200?`<p class="note">Hiện 200/${results.length.toLocaleString('vi')} kết quả — gõ cụ thể hơn.</p>`:''):`<div class="empty">Không thấy trong dữ liệu đã nạp.<br>${q.trim()?'Đang thử tìm trực tuyến…':''}</div>`;
+ setStat();if(!shown.length&&q.trim())online(q);else if(shown.length&&(!cur||!shown.includes(cur)))open(shown[0])}
+function setStat(){$('#stat').innerHTML=`Đang có <b style="color:var(--rose)">${J.length.toLocaleString('vi')}</b> tạp chí · nguồn: ${[BASE&&'OpenAlex 12/2026','Mẫu Scimago',loaded.scimago&&'Scimago',loaded.scopus&&'Scopus',loaded.jcr&&'JCR',loaded.doaj&&'DOAJ',loaded.wos.size&&'WoS '+[...loaded.wos].join('/')].filter(Boolean).join(', ')}${AI?' · bấm <b>🤖 Claude tra web</b> ở mỗi tạp chí để xem SCIE, IF, Q':''}`;const g=$('#goimp');if(g)g.onclick=e=>{e.preventDefault();view('import')}}
+$('#sf').addEventListener('submit',e=>{e.preventDefault();cur=null;run()});
+let tm;$('#q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{cur=null;run()},250)});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(J[+b.dataset.id])});
+
+/* ---------- OpenAlex trực tuyến ---------- */
+let offline=false;
+async function oaGet(url){if(offline)throw Error('off');const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}catch(e){if(e.name!=='AbortError'&&!/^\d/.test(e.message))offline=true;throw e}finally{clearTimeout(t)}}
+function oaApply(j,s){j.oa={h:s.summary_stats?.h_index,m2:s.summary_stats?.['2yr_mean_citedness'],apc:s.apc_usd,doaj:s.is_in_doaj,oa:s.is_oa,home:s.homepage_url,pub:s.host_organization_name,topics:(s.topics||[]).slice(0,6).map(t=>t.display_name),works:s.works_count,scopus:s.is_indexed_in_scopus,country:s.country_code};if(!j.publisher&&j.oa.pub)j.publisher=j.oa.pub;j.src.add('OpenAlex')}
+async function enrich(j){if(j.oa||j.oaTried||!j.issns.size)return;j.oaTried=true;try{const s=await oaGet('https://api.openalex.org/sources/issn:'+fmtI([...j.issns][0]));oaApply(j,s);if(cur===j)render()}catch{if(cur===j)render()}}
+async function online(q){try{const r=await oaGet('https://api.openalex.org/sources?search='+encodeURIComponent(q)+'&filter=type:journal&per-page=15');for(const s of r.results||[]){const j=upsert((s.issn||[]).map(normI).filter(Boolean),s.display_name);oaApply(j,s)}results=search(q).filter(pass);if(results.length){run()}else $('#list').innerHTML='<div class="empty">Không tìm thấy tạp chí nào.</div>'}catch{$('#list').innerHTML=`<div class="empty">Không thấy “${esc(q)}” trong dữ liệu đã nạp.<br><br>${AI?`<button class="btn" data-newai>🤖 Nhờ Claude tra “${esc(q)}” trên web</button>`:'Thử gõ tên khác hoặc ISSN.'}</div>`;const b=$('[data-newai]');if(b)b.onclick=()=>{const i=normI(q);const j=upsert(i?[i]:[],i?'':q.trim());if(!j.title)j.title=q.trim();open(j);askAI(j)}}}
+
+/* ---------- Chi tiết ---------- */
+const DT=[['tq','Tổng quan'],['ai','🤖 Claude tra web'],['cs','Chỉ số'],['cm','Chỉ mục'],['db','Đăng bài & chi phí'],['dg','Đánh giá nhanh'],['lq','Cùng NXB & ngành'],['gc','Ghi chú']];
+function open(j){cur=j;tab=tab||'tq';aiLoad(j);render();enrich(j);document.querySelectorAll('.item').forEach(b=>b.toggleAttribute('aria-current',+b.dataset.id===j.id))}
+const kpi=(l,v,s,cls='')=>`<div class="kpi ${v==null||v===''?'na':''} ${cls}"><span>${l}</span><b>${v==null||v===''?'—':esc(v)}</b><small>${s||''}</small></div>`;
+const link=(t,u)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`;
+function links(j){const i=j.issns.size?fmtI([...j.issns][0]):'',t=encodeURIComponent(j.title);return{
+ mjl:'https://mjl.clarivate.com/search-results?issn='+(i||t),scimago:'https://www.scimagojr.com/journalsearch.php?q='+(i?i.replace('-',''):t),scopus:'https://www.scopus.com/sources',
+ doaj:i?'https://doaj.org/toc/'+i:'https://doaj.org/search/journals',gboard:'https://www.google.com/search?q='+encodeURIComponent('"'+j.title+'" editorial board'),
+ gguide:'https://www.google.com/search?q='+encodeURIComponent('"'+j.title+'" guide for authors submission'),gapc:'https://www.google.com/search?q='+encodeURIComponent('"'+j.title+'" article publishing charge APC'),
+ tcs:'https://thinkchecksubmit.org/journals/',miar:i?'https://miar.ub.edu/issn/'+i:'https://miar.ub.edu/',home:j.doaj?.url||j.oa?.home||okU(j.ai?.homepage)||''}}
+const okU=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
+
+/* ---------- Claude tra trên web ---------- */
+let AI=null,aiWeb=false;
+const aiKey=j=>'ai:'+(j.issns.size?[...j.issns][0]:normT(j.title));
+function aiLoad(j){if(j.ai)return;try{const v=localStorage.getItem(aiKey(j));if(v)j.ai=JSON.parse(v)}catch{}}
+async function askAI(j){if(!AI||j.aiBusy)return;j.aiBusy=true;j.aiErr='';tab='ai';render();
+ const issn=[...j.issns].map(fmtI).join(', ');
+ const prompt=`You are checking a scientific journal for a researcher in Vietnam. Journal: "${j.title}"${issn?` (ISSN ${issn})`:''}${j.publisher?`, publisher: ${j.publisher}`:''}. Today is ${new Date().toLocaleDateString('en-GB')}.
+Search the web now. Prefer official sources: Clarivate Master Journal List (mjl.clarivate.com) and Journal Citation Reports, Scopus, SCImago (scimagojr.com), DOAJ, MIAR (miar.ub.edu), and the journal's own page on the publisher's site.
+Answer with ONLY one JSON object and no other text, with these keys:
+title, issn (array of strings), publisher, scie, ssci, ahci, esci, scopus, scopus_discontinued, doaj (each true, false or null), jif (number or null), jif_year, jcr_quartile ("Q1".."Q4" or null), citescore (number or null), citescore_year, sjr_quartile ("Q1".."Q4" or null), oa_model ("Gold OA", "Hybrid", "Subscription" or null), apc (amount with currency, or "Không thu phí"), review_time (string, in Vietnamese), scope_vi (1-2 câu tiếng Việt về hướng nghiên cứu), homepage, editorial_board_url, guide_for_authors_url, submission_url (full https URLs or null), hijack_warning (true, false or null), warnings_vi (array of short Vietnamese strings, may be empty), evidence_vi (one short Vietnamese sentence naming which sources confirmed SCIE/ESCI and Scopus status).
+Use null whenever no source you found confirms the value. Never guess. A journal listed in SCImago is indexed in Scopus.`;
+ try{const r=await AI(prompt,{webSearch:aiWeb,modelTier:'default',cache:false,onText:({text})=>{j.aiProg=text.length;const p=document.getElementById('aiprog');if(p)p.textContent='Claude đang tìm và đọc nguồn… ('+text.length+' ký tự)'}});
+  const m=(r.text||'').match(/\{[\s\S]*\}/);if(!m)throw{message:'Claude không trả về kết quả đúng dạng, thử lại nhé.'};
+  const d=JSON.parse(m[0]);d.sources=(r.sources||[]).filter(s=>/^https?:\/\//.test(s.url||'')).slice(0,8);d.at=new Date().toLocaleDateString('vi');
+  j.ai=d;if(d.publisher&&!j.publisher)j.publisher=d.publisher;if(d.title&&!j.title)j.title=d.title;
+  for(const i of d.issn||[]){const n=normI(i);if(n){j.issns.add(n);byI.set(n,j)}}j.src.add('Claude tra web');
+  try{localStorage.setItem(aiKey(j),JSON.stringify(d))}catch{}
+ }catch(e){j.aiErr=e?.code==='rate_limited'?'Tạm hết lượt dùng Claude, thử lại sau ít phút.':e?.code==='not_granted'?'Bạn chưa cho phép trang dùng Claude — bấm lại và chọn Cho phép.':(e?.message||'Có lỗi khi tra, thử lại nhé.')}
+ finally{j.aiBusy=false;if(cur===j)render();run2()}}
+const yn=v=>v===true?'<span class="yes">✔ Có</span>':v===false?'<span class="nope">✘ Không</span>':'<span class="unk">? Chưa xác nhận</span>';
+function render(){const j=cur;if(!j){$('#detail').innerHTML='';return}const e=evaluate(j),L=links(j);
+ $('#detail').innerHTML=`<div class="panel" style="margin-top:0"><div class="dhead"><div><h2>${esc(j.title)}</h2><div class="meta">${esc(j.publisher||'Chưa rõ NXB')}${j.country?' · '+esc(j.country):''}${j.issns.size?' · ISSN '+[...j.issns].map(fmtI).join(', '):''}</div><div class="badges" style="margin-top:8px">${badges(j)}</div></div>
+ <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch"><div class="score"><b>${e.p}</b>${e.v[0]}</div>${AI?`<button class="btn" data-ai ${j.aiBusy?'disabled':''}>${j.aiBusy?'⏳ Đang tra…':j.ai?'🤖 Tra lại':'🤖 Claude tra web'}</button>`:''}</div></div>
+ <nav class="tabs dtabs" role="tablist">${DT.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</nav>
+ <div id="tb">${TABS[tab](j,e,L)}</div></div>`}
+$('#detail').addEventListener('click',e=>{if(e.target.closest('[data-ai]')){askAI(cur);return}const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;render();return}const o=e.target.closest('[data-open]');if(o){open(J[+o.dataset.open]);$('#detail').scrollIntoView({behavior:'smooth',block:'start'})}});
+const topics=j=>[j.sc?.cats,j.jcr?.cats,j.wosCats,j.scopus?.cats,j.doaj?.subj,j.doaj?.kw,j.oa?.topics?.join('; ')].filter(Boolean);
+const TABS={
+ai:(j)=>{if(!AI)return`<div class="sec"><div class="flag info">Nút “Claude tra web” chỉ chạy khi mở trang này trong Claude (claude.ai hoặc ứng dụng Claude).</div></div>`;
+ if(j.aiBusy)return`<div class="sec"><div class="flag info" id="aiprog">Claude đang tìm và đọc nguồn… thường mất 20–60 giây.</div></div>`;
+ const er=j.aiErr?`<div class="flag warn">${esc(j.aiErr)}</div>`:'';
+ if(!j.ai)return`<div class="sec">${er}<p>Bấm nút dưới đây, Claude sẽ <b style="color:var(--rose)">tìm trên web ngay lúc này</b> (Master Journal List, Scopus, Scimago, DOAJ, MIAR, trang nhà xuất bản) để xác định tạp chí có thuộc <b style="color:var(--blue)">SCIE / SSCI / ESCI / Scopus</b> không, IF, CiteScore, phí đăng, link ban biên tập và trang nộp bài.</p><button class="btn" data-ai>🤖 Claude tra web cho tạp chí này</button></div>`;
+ const a=j.ai,row=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`,t=v=>v==null||v===''?'—':esc(v);
+ return`<div class="sec">${er}<p class="note">Kết quả Claude tra trên web ngày ${esc(a.at||'')}. Luôn kiểm tra lại bằng các link nguồn bên dưới.</p>
+ <dl class="rows">${row('SCIE',yn(a.scie))}${row('SSCI',yn(a.ssci))}${row('ESCI',yn(a.esci))}${row('AHCI',yn(a.ahci))}${row('Scopus',a.scopus_discontinued===true?'<span class="nope">✘ Đã ngừng chỉ mục</span>':yn(a.scopus))}${row('DOAJ',yn(a.doaj))}
+ ${row('Impact Factor',t(a.jif)+(a.jif_year?' ('+esc(a.jif_year)+')':''))}${row('Q theo JCR',t(a.jcr_quartile))}${row('CiteScore',t(a.citescore)+(a.citescore_year?' ('+esc(a.citescore_year)+')':''))}${row('Q theo Scimago',t(a.sjr_quartile))}
+ ${row('Nhà xuất bản',t(a.publisher))}${row('Mô hình',t(a.oa_model))}${row('Phí đăng (APC)',t(a.apc))}${row('Thời gian xử lý',t(a.review_time))}
+ ${row('Hướng nghiên cứu',`<span style="color:var(--teal)">${t(a.scope_vi)}</span>`)}${row('Căn cứ',`<span style="color:var(--plum)">${t(a.evidence_vi)}</span>`)}</dl></div>
+ ${(a.warnings_vi||[]).length?`<div class="sec">${a.warnings_vi.map(w=>`<div class="flag warn">${esc(w)}</div>`).join('')}</div>`:''}
+ <div class="sec links">${okU(a.homepage)?link('Trang chủ',a.homepage):''}${okU(a.editorial_board_url)?link('Ban biên tập',a.editorial_board_url):''}${okU(a.guide_for_authors_url)?link('Hướng dẫn tác giả',a.guide_for_authors_url):''}${okU(a.submission_url)?link('Nộp bài',a.submission_url):''}</div>
+ ${(a.sources||[]).length?`<div class="sec"><h3>Nguồn Claude đã đọc</h3><div class="links">${a.sources.map(s=>link(esc((s.title||s.url).slice(0,50)),s.url)).join('')}</div></div>`:''}
+ <div class="sec"><button class="btn soft" data-ai>🔄 Tra lại</button></div>`},
+tq:(j,e,L)=>`<div class="sec"><dl class="rows">
+ <dt>Nhà xuất bản</dt><dd>${esc(j.publisher||'—')}</dd>
+ <dt>Quốc gia</dt><dd>${esc(j.country||j.oa?.country||'—')}</dd>
+ <dt>ISSN</dt><dd>${j.issns.size?[...j.issns].map(fmtI).join(', '):'—'}</dd>
+ <dt>Năm phủ dữ liệu</dt><dd>${esc(j.sc?.cov||'—')}</dd>
+ <dt>Lĩnh vực lớn</dt><dd style="color:var(--plum)">${esc(j.sc?.areas||'—')}</dd>
+ <dt>Hướng nghiên cứu</dt><dd style="color:var(--teal)">${topics(j).map(esc).join('<br>')||'—'}</dd>
+ <dt>Trang chủ</dt><dd>${L.home?link(esc(L.home.replace(/^https?:\/\//,'').slice(0,60)),L.home):'—'}</dd>
+ <dt>Nguồn dữ liệu</dt><dd>${[...j.src].join(', ')}</dd></dl></div>
+ ${j.oa?'':j.issns.size&&!offline?'<p class="note">Đang thử bổ sung từ OpenAlex…</p>':''}`,
+cs:(j,e,L)=>`<div class="sec grid">
+ ${kpi('Hạng Q (Scimago)',j.sc?.q,j.sc?.year||'')}${kpi('SJR',j.sc?.sjr?.toFixed(3),'Scimago')}
+ ${kpi('Impact Factor (JIF)',j.jcr?.jif?.toFixed(1)??(typeof j.ai?.jif==='number'?j.ai.jif.toFixed(1):null),j.jcr?'JCR · '+(j.jcr.q||''):j.ai?.jif!=null?'Claude tra web'+(j.ai.jif_year?' · '+esc(j.ai.jif_year):''):'Bấm 🤖 Claude tra web')}
+ ${kpi('Hạng Q (JCR)',j.jcr?.q||j.ai?.jcr_quartile,j.jcr?'Clarivate':j.ai?.jcr_quartile?'Claude tra web':'')}
+ ${kpi('CiteScore',j.scopus?.cs?.toFixed(1)??(typeof j.ai?.citescore==='number'?j.ai.citescore.toFixed(1):null),j.scopus?'Scopus':j.ai?.citescore!=null?'Claude tra web'+(j.ai.citescore_year?' · '+esc(j.ai.citescore_year):''):'Bấm 🤖 Claude tra web')}
+ ${kpi('H-index',j.sc?.h??j.oa?.h,j.sc?.h!=null?'Scimago':'OpenAlex')}
+ ${kpi('Trích dẫn/bài (2 năm)',j.sc?.cpd?.toFixed(2),'Scimago, gần với IF')}
+ ${kpi('Trích dẫn TB 2 năm',j.oa?.m2?.toFixed(2),'OpenAlex')}
+ ${kpi('Số bài/năm',j.sc?.docs?.toLocaleString('vi'),'Scimago')}</div>
+ ${j.sc?.cats?`<div class="sec"><h3>Q theo từng chuyên ngành</h3><div class="badges">${j.sc.cats.split(';').map(s=>{const m=s.match(/\((Q[1-4])\)/);return`<span class="bd ${m?m[1].toLowerCase():''}">${esc(s.trim())}</span>`}).join('')}</div></div>`:''}
+ <div class="sec links">${link('Scimago',L.scimago)}${link('Master Journal List (IF/SCIE)',L.mjl)}${link('Scopus Sources (CiteScore)',L.scopus)}</div>`,
+cm:(j,e,L)=>{const s=idxState(j);const box=(n,st,txt,u)=>`<div class="ix"><b>${n}</b><span class="st ${st}">${txt}</span>${u?`<div class="links">${link('Kiểm tra',u)}</div>`:''}</div>`;
+ const a=j.ai||{};const w=c=>j.wos.has(c)?['yes','✔ Có']:loaded.wos.has(c)?['nope','✘ Không có trong danh sách']:a[c.toLowerCase()]===true?['yes','✔ Có (Claude tra web)']:a[c.toLowerCase()]===false?['nope','✘ Không (Claude tra web)']:['unk','? Chưa kiểm tra'];
+ return`<div class="sec idx">${['SCIE','SSCI','AHCI','ESCI'].map(c=>box(c+' (WoS)',...w(c),L.mjl)).join('')}
+ ${box('Scopus',...{yes:['yes','✔ Đang chỉ mục'],off:['nope','✘ Đã ngừng chỉ mục'],no:['nope','✘ Không thấy'],unk:j.oa?.scopus?['yes','✔ Có (theo OpenAlex)']:['unk','? Chưa kiểm tra']}[s.scopus],L.scopus)}
+ ${box('Scimago',...(j.sc?['yes','✔ Có · '+(j.sc.q||'')]:loaded.scimago?['nope','✘ Không có']:['unk','? Chưa kiểm tra']),L.scimago)}
+ ${box('MIAR',...(j.ai?.evidence_vi?['unk',esc(j.ai.evidence_vi)]:['unk','Xem tất cả chỉ mục của tạp chí']),L.miar)}
+ ${box('DOAJ',...{yes:['yes','✔ Có'],no:['nope','✘ Không (hoặc không phải OA)'],unk:['unk','? Chưa kiểm tra']}[s.doaj],L.doaj)}</div>
+ <p class="note">“Chưa kiểm tra” không có nghĩa là không thuộc — bấm <b>🤖 Claude tra web</b> để Claude kiểm tra SCIE/ESCI ngay. Có trong Scimago ⇔ đang được Scopus chỉ mục.</p>`},
+db:(j,e,L)=>{const d=j.doaj||{},apc=apcUSD(j);return`<div class="sec grid">
+ ${kpi('Phí đăng (APC)',d.amt||(apc!=null?apc.toLocaleString('vi')+' USD':d.apc==='No'?'Miễn phí':j.ai?.apc||null),d.amt?'DOAJ':apc!=null?'OpenAlex':j.ai?.apc?'Claude tra web':'Xem trang tạp chí')}
+ ${kpi('Mô hình xuất bản',j.ai?.oa_model||(j.oa?.oa!=null?(j.oa.oa?'Truy cập mở':'Thuê bao/Hybrid'):d.url?'Truy cập mở':null),'')}
+ ${kpi('Thời gian xử lý',d.weeks?d.weeks+' tuần':j.ai?.review_time||null,d.weeks?'Nộp → xuất bản (DOAJ)':j.ai?.review_time?'Claude tra web':'')}
+ ${kpi('Phản biện',d.review||null,'DOAJ')}</div>
+ <div class="sec"><h3>Ban biên tập & hướng dẫn tác giả</h3><div class="links">
+ ${(d.board||okU(j.ai?.editorial_board_url))?link('Ban biên tập',d.board||okU(j.ai.editorial_board_url)):link('Tìm ban biên tập',L.gboard)}${(d.instr||okU(j.ai?.guide_for_authors_url))?link('Hướng dẫn tác giả',d.instr||okU(j.ai.guide_for_authors_url)):link('Tìm hướng dẫn tác giả',L.gguide)}${okU(j.ai?.submission_url)?link('Trang nộp bài',j.ai.submission_url):''}${apc==null&&!d.amt?link('Tìm mức phí APC',L.gapc):''}${L.home?link('Trang chủ',L.home):''}</div></div>
+ <div class="sec"><h3>Thủ tục đăng bài thường gặp</h3><ol class="steps">
+ <li>Đọc kỹ <i>Aims & Scope</i> và hướng dẫn tác giả; so với 3–5 bài gần đây của tạp chí.</li>
+ <li>Định dạng bản thảo theo mẫu (độ dài, kiểu trích dẫn, hình/bảng, dữ liệu bổ sung).</li>
+ <li>Chuẩn bị <i>cover letter</i>, ORCID của tác giả, tuyên bố xung đột lợi ích, nguồn tài trợ, đạo đức nghiên cứu.</li>
+ <li>Nộp qua hệ thống trực tuyến của tạp chí (Editorial Manager, ScholarOne…) — chỉ dùng đường dẫn từ trang chủ chính thức.</li>
+ <li>Biên tập viên sàng lọc (desk review) → phản biện kín → quyết định: chấp nhận / sửa nhỏ / sửa lớn / từ chối.</li>
+ <li>Sửa bài và trả lời phản biện từng ý → chấp nhận → đọc bản in thử → thanh toán APC (nếu là OA) → xuất bản.</li></ol></div>`},
+dg:(j,e)=>`<div class="sec"><div class="bar" role="img" aria-label="Điểm ${e.p}/100"><i style="width:${e.p}%"></i></div>
+ <p style="margin:8px 0 0">Kết luận: <b class="${e.v[1]}" style="font-size:20px">${e.v[0]}</b> · ${e.p}/100 · dựa trên ${e.srcN} nguồn dữ liệu</p></div>
+ <div class="sec">${e.f.map(([k,t])=>`<div class="flag ${k}">${esc(t)}</div>`).join('')}</div>
+ <div class="sec"><h3>Tự kiểm tra thêm</h3><ol class="steps">
+ <li>Địa chỉ website trùng với link trên Scopus/Master Journal List (tránh tạp chí bị “hijack” giả mạo).</li>
+ <li>Ban biên tập có người thật, có hồ sơ khoa học kiểm chứng được.</li>
+ <li>Không hứa phản biện “trong 7 ngày”, không mời viết bài qua email hàng loạt.</li>
+ <li>Phí đăng được công bố rõ ràng trước khi nộp.</li></ol>
+ <div class="links">${link('Think. Check. Submit.',links(j).tcs)}</div>
+ <p class="note">Thang điểm: SCIE/SSCI 35 · ESCI 18 · Scopus 20 · Q1/Q2/Q3/Q4 25/17/9/4 · H-index tới 10 · DOAJ 5 · Scopus ngừng chỉ mục −30. Chỉ là gợi ý.</p></div>`,
+lq:(j)=>{const pk=pubKey(j.publisher);const PK=x=>{if(x.pkS!==x.publisher){x.pkS=x.publisher;x.pk=pubKey(x.publisher)}return x.pk};const same=pk?J.filter(x=>x!==j&&PK(x)===pk).sort((a,b)=>sjrOf(b)-sjrOf(a)):[];
+ const cats=(j.sc?.cats||'').split(';').map(s=>s.replace(/\(Q\d\)/,'').trim()).filter(Boolean);
+ const near=cats.length?J.filter(x=>x!==j&&x.sc?.cats&&cats.some(c=>x.sc.cats.includes(c))).sort((a,b)=>sjrOf(b)-sjrOf(a)):j.sub?J.filter(x=>x!==j&&x.sub===j.sub).sort((a,b)=>(b.oa?.h??0)-(a.oa?.h??0)):[];
+ const card=x=>`<button class="item" data-open="${x.id}"><b>${esc(x.title)}</b><small>${esc(x.publisher||'')}${x.sc?.sjr!=null?' · SJR '+x.sc.sjr.toFixed(2):x.oa?.h!=null?' · H '+x.oa.h:''}</small><div class="badges">${badges(x)}</div></button>`;
+ return`<div class="sec"><h3>Cùng nhà xuất bản${pk?' · '+esc(j.publisher):''} <small class="note">(${same.length})</small></h3>${same.length?`<div class="rel">${same.slice(0,24).map(card).join('')}</div>`:'<p class="note">Chưa có tạp chí cùng NXB trong dữ liệu đã nạp. Nạp file Scimago để thấy toàn bộ.</p>'}</div>
+ <div class="sec"><h3>Cùng chuyên ngành${j.sub&&!cats.length?' · '+esc(j.sub):''} <small class="note">(${near.length})</small></h3>${near.length?`<div class="rel">${near.slice(0,24).map(card).join('')}</div>`:'<p class="note">Chưa có dữ liệu chuyên ngành.</p>'}</div>`},
+gc:(j)=>{let v='';try{v=localStorage.getItem('note:'+(j.issns.size?[...j.issns][0]:normT(j.title)))||''}catch{}return`<div class="sec"><h3>Ghi chú của bạn</h3><textarea data-note aria-label="Ghi chú">${esc(v)}</textarea><p class="note">Lưu tự động trên trình duyệt này: phí thực tế, kinh nghiệm nộp, liên hệ biên tập…</p></div>`}};
+$('#detail').addEventListener('input',e=>{if(!e.target.matches('[data-note]')||!cur)return;try{localStorage.setItem('note:'+(cur.issns.size?[...cur.issns][0]:normT(cur.title)),e.target.value)}catch{}});
+
+/* ---------- Tab chính ---------- */
+function view(v){document.querySelectorAll('#mainTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['search','import','guide'].forEach(k=>$('#v-'+k).hidden=k!==v)}
+$('#mainTabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)view(b.dataset.v)});
+addEventListener('claude:export',e=>e.detail.setRows('#list',results.map(j=>({'Tạp chí':j.title,'ISSN':[...j.issns].map(fmtI).join(', '),'NXB':j.publisher||'','Q':bestQ(j)||'','SJR':j.sc?.sjr??'','IF':j.jcr?.jif??'','CiteScore':j.scopus?.cs??'','Chỉ mục':[...j.wos,idxState(j).scopus==='yes'?'Scopus':'',idxState(j).doaj==='yes'?'DOAJ':''].filter(Boolean).join(', ')}))));
+
+function run2(){const k=cur;run();if(k&&cur!==k&&J.includes(k))open(k)}
+(async()=>{try{const s=await window.claude?.use?.('sample');if(s){AI=s;try{aiWeb=!!(await s.limits())?.webSearch}catch{aiWeb=true}if(cur)render()}}catch{}})();
+(async()=>{loadSample();run();const ok=await fetchBase();await idb();if(db){const all=await tx('readonly',s=>s.getAll());if(all?.length)files=all}if(ok||files.length){rebuild();cur=null;run()}showLoaded()})();
+}
+</script>
+</body>
+</html>
